@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samadhan - Trusted Local Service Network</title>
+    <meta name="description" content="Verified local service discovery platform connecting rural and small town technicians with households across India.">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom Hackathon CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Hackathon Announcement Banner -->
+    <div class="hackathon-banner">
+        <div class="container hackathon-banner-content">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span class="hackathon-badge-pill">
+                    <i class="fa-solid fa-trophy" style="color: var(--accent-gold);"></i> GRAND FINALE SUBMISSION
+                </span>
+                <span>Rural India Tech Innovation Track</span>
+                <span class="countdown-box" id="hackathonCountdown"><i class="fa-solid fa-stopwatch"></i> Live Demo: 02:45:18</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="judge-tour-btn" id="launchJudgeTourBtn">
+                    <i class="fa-solid fa-rocket"></i> Launch Judge Demo Tour
+                </button>
+                <button style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700;" onclick="openModal('judgeModal')">
+                    <i class="fa-solid fa-sitemap"></i> System Architecture
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Ticker Bar -->
+    <div class="live-ticker-bar">
+        <div class="container">
+            <div class="ticker-wrap" id="tickerWrap">
+                <span>🌐 10 Regional Languages Active (HI, MR, BN, TE, TA, GU, KN, ML, PA, EN)</span>
+                <span>•</span>
+                <span>📷 4,290 Photo Diagnoses Completed</span>
+                <span>•</span>
+                <span>⚡ 1,482 Jobs Matched Today</span>
+                <span>•</span>
+                <span>🤖 Samadhan AI Vision Engine Active</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-bar" id="progressBar"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">
+                <img src="assets/logo.jpg" alt="Samadhan Logo">
+                <div>
+                    <span class="brand-name">Samadhan</span>
+                    <span class="brand-tag">Trusted Network</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#search" class="nav-link">Search</a></li>
+                <li><a href="#one-visit" class="nav-link">One-Visit Engine</a></li>
+                <li><a href="#architecture" class="nav-link">Secret Sauce</a></li>
+                <li><a href="#badges" class="nav-link">Trust Badges</a></li>
+                <li><a href="#pros" class="nav-link">Verified Pros</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#register" class="nav-link">Partner Portal</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Audio Assistance TTS Speaker -->
+                <button class="audio-assist-btn" id="audioAssistBtn" title="Hear page in your local language">
+                    <i class="fa-solid fa-volume-high"></i> Audio Assist
+                </button>
+
+                <!-- 10 Languages Selector Dropdown -->
+                <select class="lang-select" id="langSelect">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="gu">ગુજરાતી (Gujarati)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                </select>
+
+                <button class="icon-btn" id="voiceSearchBtn" title="Voice Search (Speech AI)">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button class="icon-btn" id="notifBtn" title="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge-counter" id="notifCount">2</span>
+                </button>
+                <button class="icon-btn" id="darkModeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('judgeModal')">
+                    <i class="fa-solid fa-laptop-code"></i> Pitch Deck
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Dropdown Drawer -->
+    <div id="notifDrawer" style="display: none; position: fixed; top: 110px; right: 80px; width: 330px; background: var(--surface-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); z-index: 1002; padding: 16px;">
+        <h4 style="margin-bottom: 12px; display: flex; justify-content: space-between;">
+            <span>Live Alerts</span>
+            <span style="font-size: 0.75rem; color: var(--accent-orange); cursor: pointer;" id="clearNotif">Mark all read</span>
+        </h4>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+            <div style="padding: 8px; background: var(--bg-light); border-radius: var(--radius-sm);">
+                <strong>📷 AI Photo Analysis Complete</strong>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">Uploaded tap photo diagnosed as Valve Seal Leak (₹199).</p>
+            </div>
+            <div style="padding: 8px; background: var(--bg-light); border-radius: var(--radius-sm);">
+                <strong>🎉 Ramesh Kumar Assigned</strong>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">Multi-skilled Technician (MH 11 AT 4921) is 1.2 km away. GPS live.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-language"></i> 10 Indian Languages & AI Vision Diagnosis Active
+                    </div>
+                    <h1 class="hero-title" id="heroHeadline">
+                        Samadhan <span>Your Trusted Local Service Network</span>
+                    </h1>
+                    <p class="hero-subheading" id="heroSubheading">
+                        Find skilled local helpers, certified professionals, and trusted service providers near you for household repairs, electrical work, plumbing, appliance repairs, home projects, and much more.
+                    </p>
+
+                    <!-- Tech Stack Pills Bar -->
+                    <div class="tech-stack-bar">
+                        <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted);">HACKATHON TECH STACK:</span>
+                        <span class="tech-pill"><i class="fa-solid fa-eye"></i> AI Computer Vision</span>
+                        <span class="tech-pill"><i class="fa-solid fa-language"></i> 10 Dialects i18n</span>
+                        <span class="tech-pill"><i class="fa-solid fa-robot"></i> Samadhan AI Engine</span>
+                        <span class="tech-pill"><i class="fa-solid fa-microphone"></i> Speech Audio API</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#search" class="btn-primary" id="btnFindServices">
+                            <i class="fa-solid fa-magnifying-glass"></i> Find Services
+                        </a>
+                        <a href="#register" class="btn-secondary" id="btnBecomePartner">
+                            <i class="fa-solid fa-handshake"></i> Partner Application Portal
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-indicators">
+                        <div class="trust-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div class="trust-text">
+                                <strong>100% Verified</strong>
+                                <span>Aadhaar & Sarpanch References</span>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fa-solid fa-bolt"></i>
+                            <div class="trust-text">
+                                <strong>Fast Dispatch</strong>
+                                <span>Under 30 Mins Arrival</span>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fa-solid fa-tag"></i>
+                            <div class="trust-text">
+                                <strong>Fixed Village Rates</strong>
+                                <span>No Hidden Overcharging</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-img-wrapper">
+                        <img src="assets/hero_illustration.jpg" alt="Electrician, Plumber, Technician, Carpenter, Painter working together">
+                        <div class="floating-chip top-right">
+                            <div class="chip-icon"><i class="fa-solid fa-star"></i></div>
+                            <div>
+                                <strong style="display:block; font-size:0.9rem;">4.9 ★ Rating</strong>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">Verified Local Pros</span>
+                            </div>
+                        </div>
+                        <div class="floating-chip bottom-left">
+                            <div class="chip-icon"><i class="fa-solid fa-camera"></i></div>
+                            <div>
+                                <strong style="display:block; font-size:0.9rem;">AI Photo Diagnosis</strong>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">Snap photo to analyze</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & AI Photo Upload Section -->
+    <section class="search-section" id="search">
+        <div class="container">
+            <div class="search-card">
+                <div class="search-grid">
+                    <div class="search-field">
+                        <label><i class="fa-solid fa-screwdriver-wrench"></i> Service Category</label>
+                        <div class="input-group">
+                            <select id="categorySelect">
+                                <option value="all">All 18+ Categories</option>
+                                <option value="electrical">Electrical Repairs</option>
+                                <option value="plumbing">Plumbing & Drainage</option>
+                                <option value="appliance">Appliance Repair</option>
+                                <option value="fan">Ceiling Fan Service</option>
+                                <option value="motor">Water Motor Pump</option>
+                                <option value="solar">Solar Installation</option>
+                                <option value="painting">House Painting</option>
+                                <option value="carpenter">Carpentry & Locks</option>
+                                <option value="house-wiring">Complete House Wiring</option>
+                                <option value="renovation">Home Renovation</option>
+                                <option value="cleaning">Deep House Cleaning</option>
+                                <option value="ac-repair">AC Service & Repair</option>
+                                <option value="ro-repair">RO Water Purifier</option>
+                                <option value="furniture">Furniture Assembly</option>
+                                <option value="welding">Iron Welding</option>
+                                <option value="gardening">Gardening & Soil</option>
+                                <option value="computer">PC & Laptop Repair</option>
+                                <option value="mobile">Mobile Screen & Port</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="search-field">
+                        <label><i class="fa-solid fa-location-dot"></i> Village / Location</label>
+                        <div class="input-group">
+                            <input type="text" id="locationInput" placeholder="Enter Village, Town or Pin code...">
+                        </div>
+                    </div>
+
+                    <button class="gps-btn" id="detectGpsBtn">
+                        <i class="fa-solid fa-crosshairs"></i> <span id="gpsBtnLabel">GPS Detect</span>
+                    </button>
+
+                    <button class="search-btn" id="searchSubmitBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i> <span id="searchBtnLabel">Search Pros</span>
+                    </button>
+                </div>
+
+                <!-- Photo Upload Dropzone Card -->
+                <div class="photo-upload-box" id="photoUploadDropzone">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <div style="width: 44px; height: 44px; border-radius: var(--radius-full); background: rgba(255, 90, 54, 0.15); color: var(--accent-orange); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <div>
+                            <strong style="display:block; font-size: 0.95rem;" id="uploadPhotoLabel">📷 Upload Photo of Problem for AI Diagnosis</strong>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);" id="aiScanStatus">Snap leaking pipe, broken fan, or switchboard for instant AI diagnosis</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img id="searchPhotoPreview" class="photo-preview-thumb" alt="Problem Preview">
+                        <button class="btn-secondary" style="padding: 8px 16px; font-size: 0.82rem;" onclick="document.getElementById('searchPhotoInput').click()">
+                            <i class="fa-solid fa-upload"></i> Choose Photo
+                        </button>
+                        <input type="file" id="searchPhotoInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Category Quick Pills -->
+                <div class="category-pills" id="categoryPills">
+                    <!-- Dynamic rendering in app.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secret Sauce & Architecture Section -->
+    <section class="sauce-section" id="architecture">
+        <div class="container">
+            <div class="section-header" style="max-width: 800px;">
+                <span class="section-tag" style="color: var(--neon-blue);">Core Technical Breakthroughs</span>
+                <h2 class="section-title" style="color: white;">Our Innovation Secret Sauce</h2>
+                <p class="section-subtitle" style="color: #94A3B8;">Built specifically to solve the unique technical and social challenges of rural & small town India.</p>
+            </div>
+
+            <div class="sauce-grid">
+                <div class="sauce-card">
+                    <div class="sauce-icon"><i class="fa-solid fa-camera-retro"></i></div>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 8px;">1. AI Computer Vision Diagnosis</h3>
+                    <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6;">
+                        Customers simply snap a photo of their broken item. Samadhan AI Computer Vision detects the exact fault, calculates job cost, and dispatches the certified pro.
+                    </p>
+                </div>
+
+                <div class="sauce-card">
+                    <div class="sauce-icon"><i class="fa-solid fa-language"></i></div>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 8px;">2. 10+ Regional Languages & Audio</h3>
+                    <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6;">
+                        Full UI translation and text-to-speech audio assistance in Hindi, Marathi, Bengali, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, and English.
+                    </p>
+                </div>
+
+                <div class="sauce-card">
+                    <div class="sauce-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 8px;">3. AI Multi-Skill Graph Engine</h3>
+                    <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6;">
+                        Intelligently groups multiple household repairs (plumbing + electrical + fan) and maps them to a single multi-skilled local expert, saving 40% travel cost.
+                    </p>
+                </div>
+
+                <div class="sauce-card">
+                    <div class="sauce-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 8px;">4. Sarpanch Verification Ledger</h3>
+                    <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6;">
+                        6-tier trust badge system combining Aadhaar identity, ITI skill certificates, and village Sarpanch digital endorsements.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Samadhan Section -->
+    <section class="why-section" id="why">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Mission</span>
+                <h2 class="section-title">Bridging the Local Service Gap</h2>
+                <p class="section-subtitle">Empowering skilled villagers and small town workers while delivering fast, safe, and transparent home services to families across India.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card-stack">
+                    <div class="problem-card">
+                        <h3 class="why-card-title"><i class="fa-solid fa-triangle-exclamation" style="color: #EF4444;"></i> The Challenge in Villages & Towns</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Many talented electricians, plumbers, carpenters, and technicians live in nearby villages. However, local customers often don't know they exist, and skilled workers struggle to get continuous jobs due to lack of digital reach.
+                        </p>
+                    </div>
+
+                    <div class="solution-card">
+                        <h3 class="why-card-title"><i class="fa-solid fa-circle-check" style="color: #10B981;"></i> The Samadhan Solution</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Samadhan bridges this divide by creating a hyper-local verified digital network. Customers instantly connect with trusted nearby experts, while workers receive fair pay, steady livelihoods, and official trust badges.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-light); border: 1px solid var(--border-color); padding: 32px; border-radius: var(--radius-lg);">
+                    <h3 style="margin-bottom: 20px; font-size: 1.4rem;"><i class="fa-solid fa-chart-line" style="color: var(--accent-orange);"></i> Impact at a Glance</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="background: var(--surface-card); padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                            <h4 style="font-size: 2.2rem; color: var(--accent-orange);" class="counter-num">12,500+</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Verified Local Partners</p>
+                        </div>
+                        <div style="background: var(--surface-card); padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                            <h4 style="font-size: 2.2rem; color: var(--primary-navy);" class="counter-num">45,000+</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Happy Households Served</p>
+                        </div>
+                        <div style="background: var(--surface-card); padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                            <h4 style="font-size: 2.2rem; color: var(--primary-navy);" class="counter-num">150+</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Villages & Towns Covered</p>
+                        </div>
+                        <div style="background: var(--surface-card); padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                            <h4 style="font-size: 2.2rem; color: var(--accent-orange);" class="counter-num">40%</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Avg. Cost Savings via One Visit</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Platform Features</span>
+                <h2 class="section-title">Designed for Trust, Speed & Simplicity</h2>
+                <p class="section-subtitle">Everything you need for hassle-free local repairs and home assistance at your fingertips.</p>
+            </div>
+
+            <div class="features-grid" id="featuresGrid">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedicated One Visit Booking Section -->
+    <section class="container" id="one-visit">
+        <div class="one-visit-section">
+            <div style="padding: 0 40px;">
+                <div class="one-visit-grid">
+                    <div>
+                        <span class="one-visit-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Smart Multi-Skill Innovation</span>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 16px;">One Visit Booking</h2>
+                        <p style="font-size: 1.05rem; opacity: 0.9; line-height: 1.6; margin-bottom: 24px;">
+                            Have multiple household problems like a leaking pipe, fan noise, and switch replacement? Instead of hiring three different workers and paying separate visiting charges, Samadhan intelligently matches you with <strong>1 nearby multi-skilled expert</strong>!
+                        </p>
+
+                        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px;">
+                            <div style="display: flex; align-items: center; gap: 12px;"><i class="fa-solid fa-circle-check" style="color: var(--accent-orange);"></i> <span><strong>Less Waiting:</strong> One single appointment fits your schedule.</span></div>
+                            <div style="display: flex; align-items: center; gap: 12px;"><i class="fa-solid fa-circle-check" style="color: var(--accent-orange);"></i> <span><strong>Lower Travel Charges:</strong> Pay travel fee only once!</span></div>
+                            <div style="display: flex; align-items: center; gap: 12px;"><i class="fa-solid fa-circle-check" style="color: var(--accent-orange);"></i> <span><strong>Lower Total Cost:</strong> Bundled job discount up to 40%.</span></div>
+                            <div style="display: flex; align-items: center; gap: 12px;"><i class="fa-solid fa-circle-check" style="color: var(--accent-orange);"></i> <span><strong>Faster Work:</strong> All tasks completed in one stretch.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="problem-selector-card">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 16px;"><i class="fa-solid fa-calculator" style="color: var(--accent-orange);"></i> Select Your Issues & Calculate Savings</h3>
+                        
+                        <div id="multiSkillCheckboxes">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="149" class="skill-chk" checked>
+                                <span><i class="fa-solid fa-faucet"></i> Tap / Pipe Leakage Repair</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="129" class="skill-chk" checked>
+                                <span><i class="fa-solid fa-fan"></i> Ceiling Fan Noise / Capacitor Fix</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="99" class="skill-chk">
+                                <span><i class="fa-solid fa-bolt"></i> Switchboard or Socket Replacement</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="199" class="skill-chk">
+                                <span><i class="fa-solid fa-door-open"></i> Wooden Door Lock / Latch Fitting</span>
+                            </label>
+                        </div>
+
+                        <div class="savings-box">
+                            <h4 style="font-size: 1.1rem; color: white;" id="savingsText">Combined Cost: ₹278 | Saved ₹150 in Travel!</h4>
+                            <p style="font-size: 0.85rem; opacity: 0.9; margin-top: 4px;">Matched to 1 Multi-Skilled Technician Nearby</p>
+                        </div>
+
+                        <button class="btn-primary" style="width: 100%; margin-top: 20px; justify-content: center;" onclick="triggerOneVisitBooking()">
+                            <i class="fa-solid fa-calendar-plus"></i> Book 1 Multi-Skilled Pro Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges & Verified Service Professionals Section -->
+    <section class="trust-badges-section" id="badges">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Tiered Trust System</span>
+                <h2 class="section-title">Transparent Verification Badges</h2>
+                <p class="section-subtitle">We don't treat all workers as equally qualified. Badges show transparent background, skill level, and community endorsement.</p>
+            </div>
+
+            <div class="badges-grid" id="badgesGrid">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+
+            <!-- Verified Service Professionals Cards -->
+            <div class="section-header" id="pros" style="margin-top: 60px; margin-bottom: 32px;">
+                <span class="section-tag">Nearby Experts</span>
+                <h2 class="section-title">Verified Local Service Providers</h2>
+            </div>
+
+            <div class="pros-grid" id="prosGrid">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Section -->
+    <section class="safety-section" id="safety">
+        <div class="container">
+            <div class="safety-card">
+                <div class="safety-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div>
+                    <h3 style="font-size: 1.4rem; color: var(--primary-navy); margin-bottom: 8px;">Safety First: Complex Jobs Require Certified Badge Pros</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                        High-voltage house wiring, solar panel installations, heavy water motor setups, and main plumbing lines involve safety hazards. For these complex tasks, Samadhan strictly dispatches <strong>Certificate Verified (📜)</strong> & <strong>Admin Approved (✅)</strong> professionals with proper safety gear.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Browse Services</span>
+                <h2 class="section-title">18+ Essential Local Categories</h2>
+            </div>
+
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section - Realistic Partner Onboarding Application Portal -->
+    <section class="registration-section" id="register">
+        <div class="container">
+            <div class="reg-card">
+                <div class="section-header" style="margin-bottom: 32px;">
+                    <span class="section-tag">Partner Onboarding Portal</span>
+                    <h2 class="section-title">Service Partner Application Portal</h2>
+                    <p class="section-subtitle">Phase 1 pre-registration is open for skilled technicians across Satara, Pune, and Solapur rural districts. Applications undergo 24-hour verification.</p>
+                </div>
+
+                <form id="partnerRegForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" class="form-control" id="regName" placeholder="e.g. Ramesh Kumar Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number *</label>
+                            <input type="tel" class="form-control" id="regPhone" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Village / Town *</label>
+                            <input type="text" class="form-control" id="regVillage" placeholder="e.g. Rampur Village" required>
+                        </div>
+                        <div class="form-group">
+                            <label>District / Location *</label>
+                            <input type="text" class="form-control" id="regLocation" placeholder="e.g. Satara District" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Select Your Primary Trade Skills (Multi-select) *</label>
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px;">
+                                <label><input type="checkbox" name="regSkill" value="Electrical"> Electrical</label>
+                                <label><input type="checkbox" name="regSkill" value="Plumbing"> Plumbing</label>
+                                <label><input type="checkbox" name="regSkill" value="Fan Repair"> Fan Repair</label>
+                                <label><input type="checkbox" name="regSkill" value="Water Motor"> Water Motor</label>
+                                <label><input type="checkbox" name="regSkill" value="Appliance Repair"> Appliance</label>
+                                <label><input type="checkbox" name="regSkill" value="Carpenter"> Carpenter</label>
+                                <label><input type="checkbox" name="regSkill" value="Painting"> Painting</label>
+                                <label><input type="checkbox" name="regSkill" value="House Wiring"> Wiring</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Work Experience (Years) *</label>
+                            <select class="form-control" id="regExp" required>
+                                <option value="1-3">1 - 3 Years</option>
+                                <option value="3-5">3 - 5 Years</option>
+                                <option value="5+">5+ Years (Experienced Badge)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Availability Shift *</label>
+                            <select class="form-control" id="regAvail" required>
+                                <option value="Full-Time">Full Time</option>
+                                <option value="Part-Time">Part Time</option>
+                                <option value="Emergency Only">Emergency On-Call Only</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Identity Verification Document</label>
+                            <select class="form-control" id="regIdType">
+                                <option value="Aadhaar">Aadhaar Card (UIDAI)</option>
+                                <option value="VoterID">Voter ID Card</option>
+                                <option value="DL">Driving License</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ITI / Skill Certificate No. (Optional)</label>
+                            <input type="text" class="form-control" id="regCert" placeholder="e.g. ITI-EL-2020-9412">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Local Village Sarpanch / Reference Endorsement (Optional)</label>
+                            <input type="text" class="form-control" id="regRef" placeholder="Name & Mobile of Sarpanch or respected local person endorsing your work">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 24px; justify-content: center; padding: 14px;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Partner Application for Verification
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="why-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Simple Step Flow</span>
+                <h2 class="section-title">How Samadhan Works</h2>
+            </div>
+
+            <div class="steps-pipeline">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h4>Choose Service</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Select category or pick multi-skill booking.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h4>Snap Photo / Voice</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Upload problem photo for instant AI diagnosis.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h4>Share Location</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Auto-detect via GPS or type village name.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h4>Find Nearby Pros</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">View verified badge profiles & ratings.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">5</div>
+                    <h4>Book Appointment</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Select convenient date & time slot.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">6</div>
+                    <h4>Track via GPS</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Watch technician route live on map.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">7</div>
+                    <h4>Work Completed</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Pay cash or UPI after job satisfaction.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">8</div>
+                    <h4>Rate & Feedback</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Help your village community stay safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Vision Section -->
+    <section class="future-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Roadmap</span>
+                <h2 class="section-title">The Future of Local Services</h2>
+                <p class="section-subtitle">Upcoming tech innovations being built for Samadhan 2.0</p>
+            </div>
+
+            <div class="future-grid" id="futureGrid">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Support Section -->
+    <section class="support-section" id="support">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">24x7 Help Center</span>
+                <h2 class="section-title">We Are Here For You</h2>
+            </div>
+
+            <div class="support-grid">
+                <div class="support-card">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Toll-Free Support</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 16px;">Available 24x7 in all 10 regional languages.</p>
+                    <a href="tel:18001237262" class="btn-primary"><i class="fa-solid fa-phone"></i> Call 1800-123-7262</a>
+                </div>
+                <div class="support-card">
+                    <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+                    <h3>WhatsApp Photo Help</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 16px;">Send photo of broken item for instant diagnosis.</p>
+                    <button class="btn-secondary" onclick="alert('Opening Samadhan WhatsApp Photo Support (+91 98765 43210)...')">
+                        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                    </button>
+                </div>
+                <div class="support-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>Email Desk</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 8px 0 16px;">For project quotations & partner queries.</p>
+                    <a href="mailto:support@samadhan.in" class="btn-outline"><i class="fa-solid fa-paper-plane"></i> support@samadhan.in</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">User Reviews</span>
+                <h2 class="section-title">Loved by Local Families & Workers</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;" id="testimonialsGrid">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion FAQ Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Got Questions?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-accordion" id="faqAccordion">
+                <!-- Rendered dynamically via js/app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand-logo" style="margin-bottom: 16px;">
+                        <img src="assets/logo.jpg" alt="Samadhan Logo" style="height: 48px;">
+                        <span class="brand-name" style="color: white;">Samadhan</span>
+                    </div>
+                    <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6; max-width: 320px;">
+                        Trusted Local Service Network connecting rural and small town service providers with households.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#search">Find Services</a></li>
+                        <li><a href="#architecture">Secret Sauce</a></li>
+                        <li><a href="#one-visit">One Visit Booking</a></li>
+                        <li><a href="#badges">Trust Badges</a></li>
+                        <li><a href="#register">Partner Portal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#search">Electrical Work</a></li>
+                        <li><a href="#search">Plumbing Services</a></li>
+                        <li><a href="#search">Fan Repair</a></li>
+                        <li><a href="#search">Water Motor Repair</a></li>
+                        <li><a href="#search">Solar Installation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Helpline Desk</h4>
+                    <p style="color: #94A3B8; font-size: 0.85rem; margin-bottom: 10px;">Toll-Free Helpline: <strong>1800-123-7262</strong></p>
+                    <p style="color: #94A3B8; font-size: 0.85rem; margin-bottom: 16px;">Email: <strong>support@samadhan.in</strong></p>
+                    <div style="display: flex; gap: 12px; font-size: 1.2rem;">
+                        <a href="#"><i class="fa-brands fa-facebook" style="color: white;"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram" style="color: white;"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube" style="color: white;"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp" style="color: white;"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Samadhan Startup Technologies Pvt. Ltd. All rights reserved.</span>
+                <span>Designed with ❤️ for Rural & Urban India</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Samadhan AI Chatbot Widget with Photo Upload -->
+    <div class="chatbot-widget">
+        <button class="chatbot-btn" id="chatBtn" title="Chat with Samadhan AI Engine">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+
+        <div class="chat-modal" id="chatModal">
+            <div class="chat-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-robot" style="font-size: 1.3rem; color: var(--accent-orange);"></i>
+                    <div>
+                        <strong style="display:block; font-size: 0.95rem;">Samadhan AI Vision</strong>
+                        <span style="font-size: 0.72rem; color: #10B981;">● Online & Vision Diagnosis</span>
+                    </div>
+                </div>
+                <button style="background: transparent; color: white; font-size: 1.1rem;" id="closeChatBtn">&times;</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg bot">
+                    Namaste! 🙏 I am <strong>Samadhan AI Vision Engine</strong>. You can ask questions in 10 languages or <strong>click 📷 to upload a photo of your problem</strong> for instant AI diagnosis!
+                </div>
+            </div>
+
+            <div class="chat-quick-prompts">
+                <span class="prompt-chip" onclick="triggerChatPhotoUpload()">📷 Upload Photo</span>
+                <span class="prompt-chip" onclick="sendQuickPrompt('Estimate Cost')">💰 Estimate Cost</span>
+                <span class="prompt-chip" onclick="sendQuickPrompt('Emergency Tips')">🚨 Safety Tips</span>
+                <span class="prompt-chip" onclick="sendQuickPrompt('One Visit Booking')">⚡ One Visit</span>
+            </div>
+
+            <div class="chat-input-area">
+                <button class="icon-btn" id="chatCameraBtn" style="background: var(--bg-light); color: var(--accent-orange);" title="Upload Photo of Problem">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+                <input type="file" id="chatPhotoInput" accept="image/*" style="display: none;">
+                
+                <input type="text" id="chatInput" placeholder="Type issue or attach photo...">
+                <button class="icon-btn" id="sendChatBtn" style="background: var(--accent-orange); color: white;"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Judge Pitch & System Architecture Modal -->
+    <div class="modal-overlay" id="judgeModal">
+        <div class="modal-content" style="max-width: 650px;">
+            <button class="modal-close" onclick="closeModal('judgeModal')">&times;</button>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                <i class="fa-solid fa-trophy" style="font-size: 1.8rem; color: var(--accent-gold);"></i>
+                <div>
+                    <h3 style="font-size: 1.3rem;">Hackathon Pitch Presentation & Tech Deck</h3>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Team Samadhan • Grand Finale Demo</span>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 20px; border-radius: var(--radius-md); margin-bottom: 20px; font-size: 0.9rem; line-height: 1.6;">
+                <h4 style="color: var(--primary-navy); margin-bottom: 8px;"><i class="fa-solid fa-bullseye" style="color: var(--accent-orange);"></i> The Problem Statement:</h4>
+                <p style="color: var(--text-muted); margin-bottom: 14px;">Over 65% of India's population lives in rural areas without access to structured local service platforms. Skilled plumbers, electricians, and carpenters lack digital reach, leading to high unemployment and exploited pricing.</p>
+                
+                <h4 style="color: var(--primary-navy); margin-bottom: 8px;"><i class="fa-solid fa-lightbulb" style="color: var(--accent-gold);"></i> Key Hackathon Innovations:</h4>
+                <ul style="padding-left: 20px; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px;">
+                    <li><strong>AI Computer Vision Photo Diagnosis:</strong> Instant problem classification from user photo uploads.</li>
+                    <li><strong>10+ Indian Regional Languages:</strong> Full UI & speech accessibility across village dialects.</li>
+                    <li><strong>One Visit Multi-Skill Engine:</strong> Cuts travel costs by 40% using graph clustering.</li>
+                    <li><strong>6-Tier Sarpanch Trust Ledger:</strong> Aadhaar + Community village Sarpanch validation.</li>
+                </ul>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <button class="btn-primary" style="flex:1; justify-content:center;" onclick="closeModal('judgeModal'); startGuidedJudgeTour();">
+                    <i class="fa-solid fa-play"></i> Start Guided Live Tour
+                </button>
+                <button class="btn-outline" style="flex:1; justify-content:center;" onclick="openUpiDemoModal()">
+                    <i class="fa-solid fa-qrcode"></i> Test UPI Payment Simulator
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI QR Code Payment Simulator Modal -->
+    <div class="modal-overlay" id="upiModal">
+        <div class="modal-content" style="text-align: center; max-width: 440px;">
+            <button class="modal-close" onclick="closeModal('upiModal')">&times;</button>
+            <h3 style="margin-bottom: 8px;"><i class="fa-solid fa-qrcode" style="color: var(--accent-orange);"></i> UPI Instant Payment Demo</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Scan with Google Pay, PhonePe, or Paytm</p>
+
+            <div style="width: 180px; height: 180px; margin: 0 auto 16px; background: white; padding: 12px; border-radius: var(--radius-md); border: 2px solid var(--primary-navy); box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: center;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=samadhan@upi%26pn=Samadhan%26am=278" alt="UPI QR Code" style="width: 100%; height: 100%;">
+            </div>
+
+            <div style="font-size: 1.1rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 16px;" id="upiAmountText">
+                Amount Payable: ₹278
+            </div>
+
+            <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="simulateUpiSuccess()">
+                <i class="fa-solid fa-check-circle"></i> Simulate Instant Payment Success
+            </button>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            <h3 style="margin-bottom: 12px;" id="bookingModalTitle">Book Service Professional</h3>
+            <div id="bookingModalBody">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- GPS Tracking Modal -->
+    <div class="modal-overlay" id="gpsModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeModal('gpsModal')">&times;</button>
+            <h3 style="margin-bottom: 16px;"><i class="fa-solid fa-location-dot" style="color: var(--accent-orange);"></i> Live GPS Professional Tracking</h3>
+            
+            <div style="height: 230px; background: #051329; border-radius: var(--radius-md); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);" id="mapSimulation">
+                <div style="position: absolute; text-align: center;">
+                    <div style="width: 50px; height: 50px; border-radius: 9999px; background: rgba(0, 229, 255, 0.2); color: var(--neon-blue); display: flex; align-items: center; justify-content: center; margin: 0 auto; animation: pulseRing 1.5s infinite;">
+                        <i class="fa-solid fa-motorcycle" style="font-size: 1.8rem;"></i>
+                    </div>
+                    <p style="font-size: 0.9rem; font-weight: 800; color: white; margin-top: 8px;" id="gpsTrackerName">Technician Ramesh is En Route</p>
+                    <span style="font-size: 0.78rem; color: var(--neon-green);" id="gpsSpeed">Speed: 28 km/h • Vehicle: MH 11 AT 4921 • Live Signal OK</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong style="display:block;">Estimated Arrival (ETA)</strong>
+                    <span style="color: var(--accent-orange); font-size: 1.25rem; font-weight: 900;" id="gpsEtaText">14 Mins (1.2 km away)</span>
+                </div>
+                <a href="tel:18001237262" class="btn-primary"><i class="fa-solid fa-phone"></i> Call Technician</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Search Overlay -->
+    <div class="modal-overlay" id="voiceModal">
+        <div class="modal-content" style="text-align: center; max-width: 420px;">
+            <button class="modal-close" onclick="closeModal('voiceModal')">&times;</button>
+            <div style="width: 80px; height: 80px; border-radius: var(--radius-full); background: rgba(255, 90, 54, 0.15); color: var(--accent-orange); font-size: 2.5rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; animation: pulseRing 1.5s infinite;">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+            
+            <div class="equalizer">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <h3 style="margin-bottom: 6px;">Listening in your language...</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem;" id="voiceStatusText">Speak naturally (e.g. "Water leak problem" or "Fan repair")</p>
+        </div>
+    </div>
+
+    <!-- Include JS files -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
